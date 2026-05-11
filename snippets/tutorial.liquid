@@ -1,0 +1,16 @@
+{% comment %} {% paginate collection.products by 10 %}
+    {% for product in collection.products %}
+    <div>
+        <p>{{ product.title }}</p>
+    </div>
+    {% endfor %}
+
+    {{ paginate | default_pagination }}
+{% endpaginate %} {% endcomment %}
+
+{% assign price_sorted_products = collection.products | sort: "price" %}
+{% for product in price_sorted_products %}
+  <div>
+    <p>{{ product.title }} - ${{ product.price | money }}</p>
+  </div>
+{% endfor %}
